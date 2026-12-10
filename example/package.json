@@ -5,11 +5,13 @@
   "scripts": {
     "all": "run-s lint build",
     "build": "webpack",
-    "dev": "run-p build:watch serve",
+    "postbuild": "node scripts/clean-output-maps.js",
     "build:watch": "webpack -w",
-    "serve": "serve public",
+    "serve": "node scripts/serve-dev.js",
+    "dev": "run-p build:watch serve",
+    "start": "run-p build:watch serve",
     "lint": "eslint .",
-    "start": "run-p build:watch serve"
+    "regression": "bash regression/run-regression.sh"
   },
   "private": "true",
   "keywords": [

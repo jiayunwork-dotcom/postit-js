@@ -108,10 +108,22 @@ function openBoard(xml) {
 
   // import board
   modeler.importXML(xml).catch(function(err) {
-    if (err) {
-      return console.error('could not import postit board', err);
-    }
+    reportBoardStartupError(err);
   });
+}
+
+// Report canvas/board startup failures to the diagnostic endpoint whenever
+// Sentry has been configured for this build (SENTRY_DSN + SOURCE_VERSION).
+// Without a DSN the call is a no-op and the console error remains the only
+// diagnostic output, keeping the public site self-contained.
+function reportBoardStartupError(err) {
+  console.error('could not import postit board', err);
+
+  var sentry = window.Sentry || (typeof Sentry !== 'undefined' ? Sentry : null);
+
+  if (sentry && typeof sentry.captureException === 'function') {
+    sentry.captureException(err || new Error('postit board startup failed'));
+  }
 }
 
 function saveSVG() {

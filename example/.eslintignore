@@ -1,2 +1,5 @@
 public/
 *.html
+dev-public/
+regression/.work/
+regression/vendor/
